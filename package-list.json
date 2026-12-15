@@ -1,0 +1,15 @@
+{
+  "package-id" : "uz.dhp.template",
+  "title" : "Uzbekistan Digital Health Platform IG template",
+  "canonical" : "https://dhp.uz/fhir/template",
+  "introduction" : "Template for the Uzbekistan Digital Health Platform FHIR IGs",
+  "list" : [
+    {
+      "version" : "current",
+      "desc" : "Continuous Integration Build (latest in version control)",
+      "path" : "https://build.fhir.org/ig/uzinfocom-org/dhp-ig-template",
+      "status" : "ci-build",
+      "current" : true
+    }
+  ]
+}

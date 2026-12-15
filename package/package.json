@@ -1,0 +1,13 @@
+{
+  "name" : "uz.dhp.template",
+  "type" : "fhir.template",
+  "license" : "CC-BY-4.0",
+  "description" : "Template for the Uzbekistan Digital Health Platform FHIR IGs: the DHP theme, search, copy buttons and questionnaire forms",
+  "author" : "Ministry of Health of the Republic of Uzbekistan",
+  "canonical" : "https://dhp.uz/fhir/template",
+  "base" : "fhir2.base.template",
+  "dependencies" : {
+    "fhir2.base.template" : "current"
+  },
+  "version" : "0.1.0"
+}
