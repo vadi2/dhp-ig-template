@@ -62,6 +62,9 @@
     }
   };
 
+  // allowHTML is LHC-Forms' default today: pinned so Questionnaire text stays text if that default changes.
+  var FORM_OPTIONS = { fhirVersion: 'R5', allowHTML: false };
+
   // Pages are published both at the root and under a language directory. From
   // output/ru/ the siblings are ../uz/, ../en/; from the root they are uz/, en/.
   var BASE = /\/(en|ru|uz)\/[^\/]*$/.test(location.pathname) ? '../' : '';
@@ -314,7 +317,7 @@
         LForms.Util.addFormToPage(
           withSampleAnswers(q, byUrl[q.url] || {}, currentLang),
           'form-target',
-          { fhirVersion: 'R5' }
+          FORM_OPTIONS
         );
       })
       .catch(function (e) { status(T.loadFailed + e.message); })
@@ -336,11 +339,11 @@
         retranslateAnswers(qr.item, optionDisplays(q));
         var fd = LForms.Util.convertFHIRQuestionnaireToLForms(q, 'R5');
         fd = LForms.Util.mergeFHIRDataIntoLForms('QuestionnaireResponse', qr, fd, 'R5');
-        LForms.Util.addFormToPage(fd, 'form-target');
+        LForms.Util.addFormToPage(fd, 'form-target', { allowHTML: false });
         done = true;
       } catch (e) { done = false; }
     }
-    if (!done) LForms.Util.addFormToPage(q, 'form-target', { fhirVersion: 'R5' });
+    if (!done) LForms.Util.addFormToPage(q, 'form-target', FORM_OPTIONS);
 
     currentLang = lang;
     currentId = id;
@@ -513,7 +516,9 @@
     return ((ig.definition || {}).resource || [])
       .map(function (r) { return ((r.reference || {}).reference || ''); })
       .filter(function (ref) { return ref.indexOf(type + '/') === 0; })
-      .map(function (ref) { return ref.substring(type.length + 1); });
+      .map(function (ref) { return ref.substring(type.length + 1); })
+      // The ids go into fetched paths and the page's hash, so take only valid FHIR ids.
+      .filter(function (id) { return /^[A-Za-z0-9\-.]{1,64}$/.test(id); });
   }
 
   function start() {

@@ -206,13 +206,17 @@
       ? fmt(T.shown, { n: shown.length.toLocaleString(), m: MAX }) : fmt(T.count, { n: shown.length.toLocaleString() }));
     if (!shown.length) { results.replaceChildren(); return; }
     var rows = shown.slice(0, MAX).map(function (e) {
-      var res = resources[e.res], row = e.row, page = res.r + '-' + res.id + '.html', match, details;
+      var res = resources[e.res], row = e.row, match, details;
+      // The index is IG data: link only a FHIR resource type and id, so no value can become a script URL.
+      var page = /^[A-Z][A-Za-z]{0,63}$/.test(res.r) && /^[A-Za-z0-9\-.]{1,64}$/.test(res.id)
+        ? res.r + '-' + res.id + '.html' : null;
+      function link(href, kids) { return href ? el('a', { href: href }, kids) : el('span', {}, kids); }
       if (e.kind === 'r') {
-        match = [el('a', { href: page }, mark(res.t, re)), ' ', el('code', {}, mark(res.id, re))];
+        match = [link(page, mark(res.t, re)), ' ', el('code', {}, mark(res.id, re))];
         details = mark(res.d, re).concat(res.u ? [el('span', { 'class': 'ig-url' }, mark(res.u, re))] : []);
       } else if (e.kind === 'c') {
-        var term = conceptTerm(row), href = res.r === 'CodeSystem' ? page + '#' + res.id + '-' + anchor(row[0]) : page;
-        match = [el('a', { href: href }, [el('code', {}, mark(row[0], re))]), ' '].concat(mark(term, re));
+        var term = conceptTerm(row), href = page && res.r === 'CodeSystem' ? page + '#' + res.id + '-' + anchor(row[0]) : page;
+        match = [link(href, [el('code', {}, mark(row[0], re))]), ' '].concat(mark(term, re));
         var others = [['', row[1]]];
         for (var j = 2; j + 1 < row.length; j += 2) others.push([row[j], row[j + 1]]);
         details = others.filter(function (d) { return d[1] && d[1] !== term; }).map(function (d) {
@@ -227,7 +231,7 @@
         details = [String(row[1] || '')];
       }
       return el('tr', {}, [el('td', {}, [el('span', { 'class': 'ig-type' }, [res.r])]), el('td', {}, match),
-        el('td', { 'class': 'ig-details' }, details), el('td', {}, [el('a', { href: page }, [res.t])])]);
+        el('td', { 'class': 'ig-details' }, details), el('td', {}, [link(page, [res.t])])]);
     });
     results.replaceChildren(el('table', { 'class': 'grid ig-table' }, [
       el('thead', {}, [el('tr', {}, [T.type, T.match, T.details, T.resource].map(function (h) { return el('th', {}, [h]); }))]),

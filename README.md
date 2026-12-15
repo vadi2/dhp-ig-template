@@ -8,7 +8,7 @@ The IG template for the Uzbekistan Digital Health Platform FHIR implementation g
 - `ig-search.js`, `search-index*.json` and `includes/search-index-*.html`: the search page, over an index Jekyll builds from the guide's resources
 - `dhp-copy.js`: copy buttons on code blocks
 - `architecture-diagram.js`: the information panel of the UZ Core components diagram
-- `forms-renderer.js`, `questionnaire-links.js`, `includes/questionnaire-anchors.html` and NLM LHC-Forms 43.0.0 (`lforms-*`, unchanged from NLM's release): the Questionnaires page, which renders the guide's questionnaires as working forms
+- `forms-renderer.js`, `questionnaire-links.js`, `includes/questionnaire-anchors.html` and NLM LHC-Forms 43.0.0 (`lforms-*`, unchanged from NLM's release, under NLM's licence in `lforms-LICENSE.txt`): the Questionnaires page, which renders the guide's questionnaires as working forms
 - `menu.html`: the target of the menu's dropdown headings, which sends readers to the home page
 - `includes/fragment-css.html` and `includes/fragment-header.html`: fill in the base template's placeholders for child template CSS and header
 
