@@ -30,7 +30,7 @@ The forms page loads `forms-renderer.js` with the guide's ImplementationGuide fi
 
 ## The rules for trusted templates
 
-The scripts follow the base template's [AUTHOR-RULES.md](https://github.com/HL7/ig-template-base2/blob/master/AUTHOR-RULES.md):
+The scripts follow the base template's [AUTHOR-RULES.md](https://github.com/HL7/ig-template-base2/blob/main/AUTHOR-RULES.md):
 
 - No inline scripts and no `on...` attributes (rules 15 and 18): every script is a `.js` file in `content/` and sets up its own event listeners. The content security policy meta comes from the base template's page header (rule 18).
 - Values that come from the guide are escaped in the includes (rule 14), and passed to scripts in escaped `data-` attributes.
