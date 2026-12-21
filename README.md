@@ -1,3 +1,5 @@
+> This repository has moved to https://github.com/uzinfocom-org/dhp-ig-template.
+
 # dhp-ig-template
 
 package id = uz.dhp.template
